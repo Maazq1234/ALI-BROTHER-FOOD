@@ -19,6 +19,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias(['role' => \App\Http\Middleware\EnsureRole::class]);
         $middleware->appendToGroup('web', \App\Http\Middleware\SetLocale::class);
         $middleware->validateCsrfTokens(except: ['webhooks/*']);
+        // Only the local tunnel program (cloudflared) calls us from this machine; trust its forwarded https headers so CSS/JS load over https.
+        $middleware->trustProxies(at: ['127.0.0.1', '::1']);
+        $middleware->appendToGroup('web', \App\Http\Middleware\PublicTunnelGuard::class);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

@@ -6,7 +6,7 @@
 <form method="POST" enctype="multipart/form-data" action="{{ $edit->exists ? route('admin.menu.packages.update', $edit) : route('admin.menu.packages.create') }}">@csrf
 <div class="adm-grid c2">
  <div><label class="f">Package name *</label><input name="name[en]" required maxlength="120" value="{{ old('name.en', $edit->name['en'] ?? '') }}"></div>
- <div><label class="f">Type</label><select name="package_type">@foreach(['single' => 'Single dish', 'multiple' => 'Multiple dishes', 'custom' => 'Custom'] as $k => $l)<option value="{{ $k }}" @selected(old('package_type', $edit->package_type ?? 'custom') === $k)>{{ $l }}</option>@endforeach</select></div>
+ <input type="hidden" name="package_type" value="{{ old('package_type', $edit->package_type ?? 'custom') }}">
  <div><label class="f">Display order</label><input type="number" name="sort_order" value="{{ old('sort_order', $edit->sort_order) }}"></div>
  <div><label class="f">Per-head rate PKR (admin only, optional)</label><input type="number" step="0.01" min="0" name="per_head_rate" value="{{ old('per_head_rate', $edit->per_head_rate) }}"></div>
  <div style="grid-column:1/-1"><label class="f">Description</label><textarea name="description[en]" rows="2" maxlength="2000">{{ old('description.en', $edit->description['en'] ?? '') }}</textarea></div>

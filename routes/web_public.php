@@ -35,7 +35,7 @@ Route::get('/robots.txt', [PagesController::class, 'robots']);
 Route::get('/storage/{path}', function (string $path) {
     abort_if(str_contains($path, '..'), 404);
     abort_unless(\Illuminate\Support\Facades\Storage::disk('public')->exists($path), 404);
-    return \Illuminate\Support\Facades\Storage::disk('public')->response($path);
+    return response()->file(\Illuminate\Support\Facades\Storage::disk('public')->path($path));   // supports Range requests, so videos play and seek on phones
 })->where('path', '.*')->name('storage-fallback');
 Route::get('/faq', fn () => view('pages.faq', ['faqs' => \App\Models\Faq::where('is_published', true)->orderBy('sort_order')->get()]))->name('faq');
 
@@ -44,7 +44,7 @@ Route::get('/menu', [\App\Http\Controllers\MenuPageController::class, 'index'])-
 Route::post('/menu/book', [\App\Http\Controllers\MenuPageController::class, 'book'])->middleware('throttle:6,1')->name('menu.book');
 Route::get('/menu/thanks/{ref}', [\App\Http\Controllers\MenuPageController::class, 'thanks'])->name('menu.thanks');
 Route::get('/menu/{slug}', fn () => redirect()->route('menu'))->name('menu.show');
-Route::get('/book', fn () => redirect(route('menu') . '#customize'))->name('booking.create');
+Route::get('/book', fn () => redirect(route('menu') . '#booking'))->name('booking.create');
 Route::get('/packages', fn () => redirect(route('menu') . '#packages'))->name('packages');
 Route::post('/estimate', fn () => abort(404))->name('estimate');
 

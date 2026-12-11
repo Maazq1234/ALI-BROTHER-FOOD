@@ -30,7 +30,7 @@ class MenuBookingTest extends TestCase
     public function test_public_menu_shows_dishes_but_no_prices_or_inactive_items(): void
     {
         $this->setupMenu();
-        $this->get('/menu')->assertOk()->assertSee('Pepsi')->assertSee('Single Dish Wedding Menu')
+        $this->get('/menu')->assertOk()->assertSee('Pepsi')->assertDontSee('Single Dish Wedding Menu')   // the old package cards are gone from the public menu
             ->assertDontSee('98765')->assertDontSee('54321')->assertDontSee('Rs.')->assertDontSee('Hidden Drink');
     }
 

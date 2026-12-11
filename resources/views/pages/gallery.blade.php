@@ -19,7 +19,7 @@
     <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
       @forelse($images as $i => $g)
       <figure class="group overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900" x-show="all || {{ $i }} < {{ $limit }}" @if($i >= $limit) style="display:none" @endif>
-        <div class="overflow-hidden"><img src="{{ asset('storage/'.$g->path) }}" alt="{{ $g->alt ?? 'Ali Brother Foods' }}" loading="lazy" class="aspect-[4/3] w-full object-cover group-hover:scale-105 transition duration-500"></div>
+        <div class="overflow-hidden"><img src="{{ asset('storage/'.$g->path) }}" alt="{{ $g->alt ?? 'Ali Brother Foods' }}" loading="lazy" class="aspect-[4/3] w-full object-cover group-hover:scale-105 transition duration-500" onerror="var f=this.closest('figure'); if(f) f.remove();"></div>
         @if($g->category)<figcaption class="p-3 text-xs text-center text-yellow-500">{{ $g->category }}</figcaption>@endif
       </figure>
       @empty<p class="opacity-70 text-center col-span-full">Photos coming soon.</p>@endforelse
@@ -36,7 +36,7 @@
       @foreach($videos as $i => $v)
       <figure class="video-card" x-show="all || {{ $i }} < {{ $vlimit }}" @if($i >= $vlimit) style="display:none" @endif>
         <button type="button" class="video-thumb" @click="play = {{ $v->id }}" aria-label="Play video: {{ $v->alt ?? 'Ali Brother Foods' }}">
-          @if($v->poster)<img src="{{ asset('storage/'.$v->poster) }}" alt="" loading="lazy">@endif
+          @if($v->poster)<img src="{{ asset('storage/'.$v->poster) }}" alt="" loading="lazy" onerror="this.remove()">@endif
           <span class="play-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
         </button>
         @if($v->alt)<figcaption>{{ $v->alt }}</figcaption>@endif

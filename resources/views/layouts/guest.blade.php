@@ -9,14 +9,14 @@
   @vite(['resources/css/app.css', 'resources/js/app.js'])
   @include('layouts.admin-theme')
   <style>
-  body.guest{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--green);font-family:Poppins,system-ui,sans-serif;padding:1.5rem 1rem;box-sizing:border-box}
+  body.guest{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--navy);font-family:Poppins,system-ui,sans-serif;padding:1.5rem 1rem;box-sizing:border-box}
   .guest-brand{display:flex;flex-direction:column;align-items:center;text-decoration:none;margin-bottom:1.2rem}.guest-brand img{width:72px;height:72px}
-  .guest-brand b{font-family:'Playfair Display',serif;color:var(--gold);letter-spacing:.16em;font-size:1.25rem;margin-top:.4rem}.guest-brand small{color:#fff;letter-spacing:.5em;font-size:.65rem}
-  .guest-card{width:100%;max-width:26rem;background:#fff;border-top:4px solid var(--gold);border-radius:1rem;padding:1.5rem;box-shadow:0 14px 40px rgba(0,0,0,.3);box-sizing:border-box}
+  .guest-brand b{font-family:'Playfair Display',serif;color:#FFFFFF;letter-spacing:.16em;font-size:1.25rem;margin-top:.4rem}.guest-brand small{color:#fff;letter-spacing:.5em;font-size:.65rem}
+  .guest-card{width:100%;max-width:26rem;background:#fff;border-top:4px solid #FFFFFF;border-radius:1rem;padding:1.5rem;box-shadow:0 14px 40px rgba(0,0,0,.3);box-sizing:border-box}
   .guest-card input{width:100%;box-sizing:border-box;border:1px solid #D8D0BF;border-radius:.5rem;padding:.55rem .75rem}
   .guest-card input[type=checkbox]{width:auto}.guest-card input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
   .guest-card label{color:var(--green);font-weight:500;font-size:.85rem}.guest-card a{color:var(--gold-ink)}
-  .guest-card button{background:var(--gold)!important;color:var(--green-deep)!important;border:0!important;border-radius:9999px!important;padding:.6rem 1.4rem!important;font:600 .85rem Poppins,sans-serif!important;text-transform:none!important;letter-spacing:0!important;cursor:pointer}
+  .guest-card button{background:var(--navy)!important;color:#FFFFFF!important;border:0!important;border-radius:9999px!important;padding:.6rem 1.4rem!important;font:600 .85rem Poppins,sans-serif!important;text-transform:none!important;letter-spacing:0!important;cursor:pointer}
   .guest-back{margin-top:1rem;color:var(--gold-light);font-size:.85rem;text-decoration:none}
   </style>
 </head>

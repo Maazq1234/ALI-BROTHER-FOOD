@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
-body{font-family:DejaVu Sans,sans-serif;font-size:12px;color:#111}h1{color:#173D32;border-bottom:3px solid #C5A46D;padding-bottom:6px}th{background:#173D32;color:#fff}table{width:100%;border-collapse:collapse}
+body{font-family:DejaVu Sans,sans-serif;font-size:12px;color:#111}h1{color:#142B4A;border-bottom:3px solid #203F65;padding-bottom:6px}th{background:#142B4A;color:#fff}table{width:100%;border-collapse:collapse}
 td,th{border-bottom:1px solid #ccc;padding:6px;text-align:left}.r{text-align:right}</style></head><body>
 <h1>Ali Brother Foods: Quotation</h1>
 <p>No. {{ $q->reference }} (v{{ $q->version }}) &middot; Issued {{ $q->created_at->format('d M Y') }} &middot; Valid until {{ $q->valid_until?->format('d M Y') }}</p>

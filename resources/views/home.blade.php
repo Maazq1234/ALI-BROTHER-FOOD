@@ -30,19 +30,6 @@
   </div>
 </section>
 
-@php $mp = \App\Models\MenuPackage::where('is_active', true)->orderBy('sort_order')->limit(2)->get(); @endphp
-@if($mp->isNotEmpty())
-<section class="max-w-6xl mx-auto px-4 mt-16">
-  <h2 class="serif text-3xl text-yellow-500 mb-6 text-center">Wedding Menus</h2>
-  <div class="grid gap-5 md:grid-cols-2">
-  @foreach($mp as $p)
-    <a href="{{ route('menu') }}#pkg-{{ $p->id }}" class="group rounded-2xl overflow-hidden border border-yellow-600/30 bg-neutral-900 hover:border-yellow-500 transition">
-      @if($p->image)<img src="{{ asset('storage/'.$p->image) }}" alt="{{ $p->t('name') }}" loading="lazy" class="aspect-[16/9] w-full object-cover group-hover:scale-105 transition duration-500">@endif
-      <div class="p-5"><h3 class="serif text-xl text-yellow-400">{{ $p->t('name') }}</h3><p class="text-sm opacity-70 mt-1">{{ $p->t('description') }}</p><span class="inline-block mt-3 text-yellow-500">View menu &rarr;</span></div>
-    </a>
-  @endforeach</div>
-</section>
-@endif
 @if($featured->isNotEmpty())
 <section class="max-w-6xl mx-auto px-4 mt-16">
   <h2 class="serif text-3xl text-yellow-500 mb-6">Featured dishes</h2>
@@ -82,15 +69,7 @@
 @if($gallery->isNotEmpty())
 <section class="max-w-6xl mx-auto px-4 mt-20">
   <h2 class="serif text-3xl text-yellow-500 mb-6">Gallery</h2>
-  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">@foreach($gallery as $g)<img src="{{ asset('storage/'.$g->path) }}" alt="{{ $g->alt ?? 'Ali Brother Foods' }}" loading="lazy" class="rounded-xl h-40 w-full object-cover">@endforeach</div>
-</section>
-@endif
-
-@if($reviews->isNotEmpty())
-<section class="max-w-6xl mx-auto px-4 mt-20">
-  <h2 class="serif text-3xl text-yellow-500 mb-6">What customers say</h2>
-  <div class="grid gap-4 md:grid-cols-3">@foreach($reviews as $r)
-    <div class="rounded-2xl border border-yellow-600/30 p-5 bg-neutral-900"><p class="text-yellow-500">{{ str_repeat('â˜…', $r->rating) }}</p><p class="mt-2 text-sm">{{ $r->body }}</p><p class="mt-3 text-xs opacity-60">{{ $r->display_name }}</p></div>@endforeach</div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">@foreach($gallery as $g)<img src="{{ asset('storage/'.$g->path) }}" alt="{{ $g->alt ?? 'Ali Brother Foods' }}" loading="lazy" class="rounded-xl h-40 w-full object-cover" onerror="this.remove()">@endforeach</div>
 </section>
 @endif
 
@@ -104,7 +83,7 @@
   <p class="text-center mt-4"><a class="text-yellow-500 underline" href="{{ route('faq') }}">All questions</a></p>
 </section>
 @endif
-<section class="max-w-4xl mx-auto px-4 mt-20 text-center rounded-3xl border border-yellow-600/40 py-12" style="background:radial-gradient(ellipse at center,rgba(201,151,43,.15),transparent 70%)">
+<section class="max-w-4xl mx-auto px-4 mt-20 text-center rounded-3xl border border-yellow-600/40 py-12" style="background:radial-gradient(ellipse at center,rgba(255,255,255,.10),transparent 70%)">
   <h2 class="serif text-3xl gold-text">Planning an event?</h2><p class="mt-2 opacity-80">Tell us the date and number of guests and we will send you a quotation.</p>
   <div class="mt-6 flex flex-wrap justify-center gap-3">
     <a href="{{ route('booking.create') }}" class="bg-yellow-600 hover:bg-yellow-500 text-black font-semibold px-6 py-3 rounded-full">Request a Quote</a>

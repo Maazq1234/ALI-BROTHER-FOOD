@@ -4,10 +4,13 @@ namespace App\Http\Controllers;
 use App\Jobs\SendLoggedMail;
 use App\Models\{Booking, BookingStatusHistory, MenuDish, MenuPackage, MenuSection, Setting};
 use App\Services\{BookingService, MenuPricing};
+use App\Support\BookingReference;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use RuntimeException;
+use Throwable;
 
 class MenuPageController extends Controller
 {
@@ -48,6 +51,7 @@ class MenuPageController extends Controller
 
     public function book(Request $r, BookingService $svc)
     {
+        try {
         $d = $r->validate([
             'name' => 'required|string|max:120', 'phone' => ['required', 'regex:/^\+?[0-9 \-]{10,16}$/'], 'email' => 'nullable|email',
             'event_type' => 'required|string|max:60', 'event_date' => 'required|date|after:today', 'event_time' => ['required', 'date_format:H:i'],
@@ -55,15 +59,16 @@ class MenuPageController extends Controller
             'guests' => 'required|integer|min:1|max:5000', 'notes' => 'nullable|string|max:2000', 'menu_type' => 'required|in:single,multiple',
             'package_id' => 'nullable|integer', 'dishes' => 'nullable|array|max:200', 'dishes.*' => 'integer',
             'nonce' => 'required|string|max:64', 'accept_terms' => 'accepted', 'website' => 'prohibited',
-        ], ['menu_type.required' => 'Please choose the Single Dish Menu or the Multiple Dish Menu.', 'event_time.required' => 'Please enter the event time.']);
+        ], ['menu_type.required' => 'Please choose the Single Dish Menu or the Multiple Dish Menu.', 'event_time.required' => 'Please enter the event time.', 'accept_terms.accepted' => 'Please tick the box to confirm you understand this is a request.', 'event_date.after' => 'The event date must be a future date.']);
+        } catch (ValidationException $e) { return $this->fail($e->errors()); }
 
         $type = $d['menu_type'];
         $raw = array_map('intval', $d['dishes'] ?? []);
         $ids = array_values(array_unique($raw));
-        if (count($ids) !== count($raw)) return back()->withInput()->withErrors(['dishes' => 'The same dish was selected twice. Please select each dish only once.']);
+        if (count($ids) !== count($raw)) return $this->fail(['dishes' => 'The same dish was selected twice. Please select each dish only once.']);
 
         $dishes = MenuDish::with('section')->whereIn('id', $ids)->where('is_active', true)->get();
-        if ($dishes->count() !== count($ids)) return back()->withInput()->withErrors(['dishes' => 'Some selected dishes are no longer available.']);
+        if ($dishes->count() !== count($ids)) return $this->fail(['dishes' => 'Some selected dishes are no longer available.']);
 
         $slots = config('abf.single_slots');
         $pkg = null;
@@ -76,16 +81,16 @@ class MenuPageController extends Controller
                 elseif ($n > 1) $errs[] = "Please select ONLY ONE item from {$label}.";
             }
             if ($dishes->whereNull('single_slot')->isNotEmpty()) $errs[] = 'Some selected dishes are not part of the Single Dish Menu.';
-            if ($errs) return back()->withInput()->withErrors(['dishes' => $errs]);
+            if ($errs) return $this->fail(['dishes' => $errs]);
         } else {
             if (!empty($d['package_id'])) {
                 $pkg = MenuPackage::where('is_active', true)->with('dishes')->find($d['package_id']);
-                if (!$pkg) return back()->withInput()->withErrors(['package_id' => 'That package is no longer available.']);
+                if (!$pkg) return $this->fail(['package_id' => 'That package is no longer available.']);
             }
-            if (!$pkg && !$ids) return back()->withInput()->withErrors(['dishes' => 'Please choose at least one dish for your menu.']);
+            if (!$pkg && !$ids) return $this->fail(['dishes' => 'Please choose at least one dish for your menu.']);
             $inPkg = $pkg ? $pkg->dishes->pluck('id')->all() : [];
             if ($dishes->contains(fn ($x) => !$x->in_multiple && !in_array($x->id, $inPkg, true))) {
-                return back()->withInput()->withErrors(['dishes' => 'Some selected dishes are not part of the Multiple Dish Menu.']);
+                return $this->fail(['dishes' => 'Some selected dishes are not part of the Multiple Dish Menu.']);
             }
         }
 
@@ -96,17 +101,17 @@ class MenuPageController extends Controller
         $tail = substr(preg_replace('/\D+/', '', $d['phone']), -10);
         $open = Booking::whereDate('event_date', $d['event_date'])->whereNotIn('status', ['cancelled', 'rejected', 'completed'])->get()
             ->first(fn ($x) => substr(preg_replace('/\D+/', '', (string) $x->phone), -10) === $tail);
-        if ($open) return back()->withInput()->withErrors(['phone' => 'You already have an open request for that date (reference ' . $open->reference . '). Please contact us if you want to change it.']);
+        if ($open) return $this->fail(['phone' => 'You already have an open request for that date (reference ' . $open->reference . '). Please contact us if you want to change it.']);
 
         try { $svc->assertDateOpen($d['event_date']); }
-        catch (RuntimeException $e) { return back()->withInput()->withErrors(['event_date' => $e->getMessage()]); }
+        catch (RuntimeException $e) { return $this->fail(['event_date' => $e->getMessage()]); }
 
         $b = DB::transaction(function () use ($d, $dishes, $pkg, $key, $type, $slots) {
-            $b = Booking::create(['reference' => 'ABF-' . now()->format('ymd') . '-' . Str::upper(Str::random(5)), 'user_id' => auth()->id(),
+            $b = BookingReference::retry(fn ($ref) => Booking::create(['reference' => $ref, 'user_id' => auth()->id(),
                 'name' => $d['name'], 'phone' => $d['phone'], 'email' => $d['email'] ?? null, 'event_type' => $d['event_type'],
                 'event_date' => $d['event_date'], 'event_time' => $d['event_time'], 'location' => $d['location'], 'guests' => $d['guests'], 'notes' => $d['notes'] ?? null,
                 'snapshot' => ['type' => 'menu', 'lines' => []], 'estimated_total' => 0, 'booking_type' => 'menu', 'menu_type' => $type,
-                'menu_package_id' => $pkg?->id, 'package_name' => $pkg?->t('name'), 'idempotency_key' => $key]);
+                'menu_package_id' => $pkg?->id, 'package_name' => $pkg?->t('name'), 'idempotency_key' => $key]));
             foreach ($dishes as $x) {
                 DB::table('booking_menu_dishes')->insert(['booking_id' => $b->id, 'menu_dish_id' => $x->id, 'dish_name' => $x->t('name'),
                     'section_name' => $type === 'single' ? $slots[$x->single_slot] : $x->section->t('name'), 'created_at' => now(), 'updated_at' => now()]);
@@ -114,10 +119,12 @@ class MenuPageController extends Controller
             BookingStatusHistory::create(['booking_id' => $b->id, 'to_status' => 'new_request', 'note' => 'Menu request submitted online (' . ($type === 'single' ? 'Single' : 'Multiple') . ' Dish Menu)']);
             return $b;
         });
-        SendLoggedMail::notify('booking_received', $b->email, 'We received your menu request ' . $b->reference,
-            ['Thank you ' . $b->name . '. We will review your menu and send you a per-head quotation. This is not yet a confirmed booking.', 'Reference: ' . $b->reference], $b->id);
-        SendLoggedMail::notify('admin_new_booking', Setting::get('business_email'), 'New menu request ' . $b->reference,
-            [$b->name . ' ' . $b->phone . ', ' . $b->event_date->toDateString() . ', ' . $b->guests . ' guests, ' . $b->menuTypeLabel()], $b->id);
+        try {   // the order is already saved: a mail problem must not hide that or make the customer submit twice
+            SendLoggedMail::notify('booking_received', $b->email, 'We received your menu request ' . $b->reference,
+                ['Thank you ' . $b->name . '. We will review your menu and send you a per-head quotation. This is not yet a confirmed booking.', 'Reference: ' . $b->reference], $b->id);
+            SendLoggedMail::notify('admin_new_booking', Setting::get('business_email'), 'New menu request ' . $b->reference,
+                [$b->name . ' ' . $b->phone . ', ' . $b->event_date->toDateString() . ', ' . $b->guests . ' guests, ' . $b->menuTypeLabel()], $b->id);
+        } catch (Throwable $e) { report($e); }
         return redirect()->route('menu.thanks', $b->reference);
     }
 
@@ -125,5 +132,11 @@ class MenuPageController extends Controller
     {
         $b = Booking::where('reference', $ref)->firstOrFail();
         return view('menu.thanks', ['ref' => $b->reference, 'wa' => Setting::whatsapp()->link('Menu request ' . $b->reference)]);
+    }
+
+    /** Back to the booking form WITH the messages and what the customer typed, so a failed submit is never silent. */
+    private function fail(array $errors)
+    {
+        return redirect()->to(route('menu') . '#booking')->withInput()->withErrors($errors);
     }
 }

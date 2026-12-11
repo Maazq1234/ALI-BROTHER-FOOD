@@ -2,6 +2,7 @@
 namespace App\Services;
 
 use App\Models\{AuditLog, Booking, BookingStatusHistory, BlockedDate, PriceOption, Quotation, Setting, ExtraCharge};
+use App\Support\BookingReference;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use RuntimeException;
@@ -30,11 +31,11 @@ class BookingService
         $snap = $this->price($d['items']);
         return DB::transaction(function () use ($d, $snap, $key) {
             $this->assertDateOpen($d['event_date']);   // request stage: only blocked dates refused
-            $b = Booking::create(['reference' => 'ABF-' . now()->format('ymd') . '-' . Str::upper(Str::random(5)),
+            $b = BookingReference::retry(fn ($ref) => Booking::create(['reference' => $ref,
                 'name' => $d['name'], 'phone' => $d['phone'], 'email' => $d['email'] ?? null, 'event_type' => $d['event_type'],
                 'event_date' => $d['event_date'], 'event_time' => $d['event_time'] ?? null, 'location' => $d['location'],
                 'guests' => $d['guests'] ?? null, 'notes' => $d['notes'] ?? null, 'snapshot' => $snap,
-                'estimated_total' => $snap['total'], 'idempotency_key' => $key, 'user_id' => auth()->id()]);
+                'estimated_total' => $snap['total'], 'idempotency_key' => $key, 'user_id' => auth()->id()]));
             BookingStatusHistory::create(['booking_id' => $b->id, 'to_status' => 'new_request', 'note' => 'Submitted online']);
             return $b;
         });

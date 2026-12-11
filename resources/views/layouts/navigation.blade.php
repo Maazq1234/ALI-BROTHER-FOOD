@@ -53,8 +53,6 @@
       ['FAQs', $can('content_manager') ? route('admin.faqs') : '', 'admin.faqs*', 'help', $can('content_manager'), 0],
       ['Settings', $can() ? route('admin.settings') : '', 'admin.settings*', 'gear', $can(), 0],
     ], fn ($l) => $l[4]));
-  } else {
-    $groups['My account'] = [['My bookings', route('dashboard'), 'dashboard', 'list', true, 0]];
   }
 @endphp
 <a href="{{ route('home') }}" class="adm-brand"><img src="{{ asset('images/logo-mark.png') }}" alt="" width="40" height="40"><span><b>ALI BROTHER</b><small>ADMIN PANEL</small></span></a>
@@ -62,7 +60,7 @@
   @foreach($groups as $title => $links)
     @if($links)<div class="adm-group"><span>{{ $title }}</span>
       @foreach($links as [$label, $url, $pattern, $icon, $show, $badge])
-        <a href="{{ $url }}" class="{{ request()->routeIs($pattern) ? 'on' : '' }}">{!! $svg($ic[$icon]) !!}<span style="flex:1">{{ $label }}</span>@if($badge)<span class="badge warn" style="background:var(--gold);color:var(--navy)">{{ $badge }}</span>@endif</a>
+        <a href="{{ $url }}" class="{{ request()->routeIs($pattern) ? 'on' : '' }}">{!! $svg($ic[$icon]) !!}<span style="flex:1">{{ $label }}</span>@if($badge)<span class="badge warn" style="background:#fff;color:var(--navy)">{{ $badge }}</span>@endif</a>
       @endforeach
     </div>@endif
   @endforeach

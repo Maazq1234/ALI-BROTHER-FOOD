@@ -5,7 +5,7 @@
 <h1 class="serif">Track your booking</h1>
 <p class="lead">Enter the reference we gave you and the phone number you used for the booking.</p>
 <form method="GET" action="{{ route('booking.track') }}" class="space-y-3">
-  <label class="block text-sm">Booking reference<input name="ref" value="{{ request('ref') }}" required placeholder="ABF-..." style="width:100%;box-sizing:border-box;border:1px solid #DCE2EA;border-radius:.6rem;padding:.6rem .8rem;background:#fff"></label>
+  <label class="block text-sm">Booking reference<input name="ref" value="{{ request('ref') }}" required placeholder="e.g. ABF-1024" style="width:100%;box-sizing:border-box;border:1px solid #DCE2EA;border-radius:.6rem;padding:.6rem .8rem;background:#fff"></label>
   <label class="block text-sm">Phone number<input name="phone" value="{{ request('phone') }}" required style="width:100%;box-sizing:border-box;border:1px solid #DCE2EA;border-radius:.6rem;padding:.6rem .8rem;background:#fff"></label>
   <div class="form-actions" style="justify-content:flex-start"><button class="btn-primary">Check status</button></div>
 </form>
@@ -13,6 +13,7 @@
 @if($b)
 <div style="background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:1rem;padding:1.25rem;box-shadow:var(--shadow)">
   <h3 class="serif" style="margin:0">{{ $b->reference }} &middot; {{ $b->statusLabel() }}</h3>
+  <p style="margin:.5rem 0 0"><strong>Confirmation:</strong> {{ in_array($b->status, ['confirmed', 'in_preparation', 'completed'], true) ? 'Confirmed' : ($b->status === 'quotation_sent' ? 'Waiting for your confirmation' : (in_array($b->status, ['cancelled', 'rejected'], true) ? 'Not confirmed' : 'Not confirmed yet')) }}</p>
   <p style="margin:.5rem 0 0">{{ $b->event_type }} on {{ $b->event_date->format('d M Y') }}{{ $b->event_time ? ' at ' . substr($b->event_time, 0, 5) : '' }}, {{ $b->guests }} guests<br>Menu: {{ $b->menuTypeLabel() }}</p>
   @foreach($b->menuByCategory() as $cat => $names)<p style="margin:.3rem 0"><strong>{{ $cat }}:</strong> {{ $names->join(', ') }}</p>@endforeach
   @if($q)<hr style="margin:1rem 0;border-color:var(--line)">

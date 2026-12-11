@@ -4,7 +4,7 @@
   <a class="btn {{ request('status') ? 'outline' : 'navy' }}" href="{{ route('admin.reviews') }}">All</a>
   @foreach(['pending' => 'Pending', 'approved' => 'Approved', 'rejected' => 'Rejected'] as $k => $l)<a class="btn {{ request('status') === $k ? 'navy' : 'outline' }}" href="{{ route('admin.reviews', ['status' => $k]) }}">{{ $l }} ({{ $counts[$k] ?? 0 }})</a>@endforeach</div>
 @forelse($reviews as $r)
-<div class="adm-card"><div style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center"><b>{{ $r->display_name }}</b><span style="color:var(--gold-dark);letter-spacing:.1em">{{ str_repeat('★', max(0, min(5, (int) $r->rating))) }}</span>
+<div class="adm-card"><div style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center"><b>{{ $r->display_name }}</b><span style="color:var(--navy);letter-spacing:.1em">{{ str_repeat('★', max(0, min(5, (int) $r->rating))) }}</span>
 <span class="badge {{ $r->status === 'approved' ? 'ok' : ($r->status === 'rejected' ? 'bad' : 'warn') }}">{{ ucfirst($r->status) }}</span><span class="muted" style="margin-left:auto">{{ $r->created_at->format('d M Y') }}</span></div>
 <p style="margin:.6rem 0;white-space:pre-line">{{ $r->body }}</p>
 <div class="adm-actions">

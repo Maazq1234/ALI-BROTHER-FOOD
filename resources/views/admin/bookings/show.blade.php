@@ -16,7 +16,7 @@
 <div class="adm-card" style="padding:.8rem 1.2rem"><div style="display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;align-items:center">
   @foreach($steps as $i => $st)
     @php $done = $at !== false && $i <= $at && !in_array($booking->status, ['cancelled', 'rejected'], true); @endphp
-    <span style="display:flex;align-items:center;gap:.4rem;font-weight:{{ $done ? 600 : 400 }};color:{{ $done ? 'var(--navy)' : 'var(--muted)' }}"><span style="display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:9999px;font-size:.75rem;background:{{ $done ? 'var(--gold)' : '#E8EDF4' }};color:var(--navy)">{{ $i + 1 }}</span>{{ \App\Models\Booking::label($st) }}</span>
+    <span style="display:flex;align-items:center;gap:.4rem;font-weight:{{ $done ? 600 : 400 }};color:{{ $done ? 'var(--navy)' : 'var(--muted)' }}"><span style="display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:9999px;font-size:.75rem;background:{{ $done ? 'var(--navy)' : '#E8EDF4' }};color:{{ $done ? '#fff' : 'var(--navy)' }}">{{ $i + 1 }}</span>{{ \App\Models\Booking::label($st) }}</span>
   @endforeach
   @if(in_array($booking->status, ['cancelled', 'rejected'], true))<span class="badge s-cancelled">{{ $booking->statusLabel() }}</span>@endif
 </div></div>
