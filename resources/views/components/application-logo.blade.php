@@ -1,0 +1,1 @@
+<img src="{{ asset('images/logo-mark.svg') }}" alt="Ali Brother Foods" {{ $attributes }}>

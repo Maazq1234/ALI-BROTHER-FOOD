@@ -1,0 +1,4 @@
+ALI BROTHER FOODS - local website links
+
+This file is rewritten with your real links every time you run Start-Website.bat.
+Run Start-Website.bat now, then open this file again.

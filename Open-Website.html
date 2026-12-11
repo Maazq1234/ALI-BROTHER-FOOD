@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Brother Foods - local website links</title>
+<style>
+:root{--navy:#142B4A;--navy2:#203F65;--gold:#D6A84F;--bg:#F3F5F8;--text:#172B4D;--muted:#526174;--line:#DCE2EA;--wa:#25D366}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Poppins,system-ui,Segoe UI,Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:1.2rem 1.5rem;border-bottom:4px solid var(--gold)}header h1{margin:0;font:700 1.4rem Georgia,serif;color:var(--gold);letter-spacing:.06em}header p{margin:.2rem 0 0;color:#D5DDEA}
+main{max-width:46rem;margin:1.5rem auto;padding:0 1rem}
+.card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:.8rem;padding:1.1rem 1.2rem;margin-bottom:1rem;box-shadow:0 4px 18px rgba(20,43,74,.08)}
+.card h2{margin:0 0 .5rem;font:700 1.1rem Georgia,serif;color:var(--navy)}
+.link{display:block;word-break:break-all;font-weight:600;font-size:1.25rem;color:var(--navy2);margin:.2rem 0 .6rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem}
+.btn{display:inline-block;border:1px solid var(--gold);background:var(--gold);color:var(--navy);font:600 .9rem system-ui,Arial,sans-serif;padding:.5rem 1.1rem;border-radius:.6rem;cursor:pointer;text-decoration:none}
+.btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.muted{color:var(--muted);font-size:.9rem}.warn{background:#FDF0D8;border:1px solid #E8C677;color:#6B4E12;border-radius:.6rem;padding:.7rem 1rem}
+ol{padding-left:1.2rem;margin:.3rem 0}
+</style></head><body>
+<header><h1>ALI BROTHER FOODS</h1><p>Local website links (your Wi-Fi only)</p></header>
+<main>
+<div id="warn" class="warn" hidden></div>
+<div class="card"><h2>On this laptop</h2>
+  <a class="link" id="l-site" href="#" target="_blank" rel="noopener"></a>
+  <div class="row"><a class="btn" id="b-site" href="#" target="_blank" rel="noopener">Open website</a><a class="btn navy" id="b-admin" href="#" target="_blank" rel="noopener">Open admin panel</a></div></div>
+<div class="card" id="phone-card"><h2>On your phone (same Wi-Fi)</h2>
+  <a class="link" id="l-phone" href="#" target="_blank" rel="noopener"></a>
+  <a class="link" id="l-phone-admin" href="#" target="_blank" rel="noopener" style="font-size:1rem"></a>
+  <div class="row"><button class="btn" type="button" id="c-phone">Copy phone link</button><a class="btn wa" id="b-wa" href="#" target="_blank" rel="noopener">Send link on WhatsApp</a></div>
+  <p class="muted">Open your phone browser (Chrome or Safari) and type or paste the link. Phone and laptop must be on the same Wi-Fi.</p></div>
+<div class="card"><h2>If the phone cannot open the link</h2><ol>
+  <li>The server window "Ali Brother Foods Server" must still be open (run Start-Website.bat).</li>
+  <li>Phone and laptop on the same Wi-Fi, not mobile data. Turn off VPN on both.</li>
+  <li>Allow the Windows Firewall rule when Start-Website.bat asks (home Wi-Fi / Private network only).</li>
+  <li>In Windows: Settings, Network and Internet, your Wi-Fi, set Network profile to Private.</li></ol></div>
+<p class="muted">This page is only a list of links. The website is not on the internet: only devices on your Wi-Fi can open it.</p>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), ip = q.get('ip'), port = q.get('port') || '8000';
+  try { if (ip) localStorage.setItem('abf_ip', ip); else ip = localStorage.getItem('abf_ip'); } catch (e) {}
+  var site = 'http://localhost:' + port, el = function (id) { return document.getElementById(id); };
+  el('l-site').textContent = site; el('l-site').href = site; el('b-site').href = site; el('b-admin').href = site + '/admin';
+  if (!q.get('ip') && ip) { el('warn').hidden = false; el('warn').textContent = 'This is the last saved phone link. Run Start-Website.bat to refresh it if your Wi-Fi changed.'; }
+  if (ip) {
+    var phone = 'http://' + ip + ':' + port;
+    el('l-phone').textContent = phone; el('l-phone').href = phone;
+    el('l-phone-admin').textContent = phone + '/admin'; el('l-phone-admin').href = phone + '/admin';
+    el('b-wa').href = 'https://wa.me/?text=' + encodeURIComponent('Ali Brother Foods (local Wi-Fi): ' + phone);
+    el('c-phone').onclick = function () {
+      var done = function () { el('c-phone').textContent = 'Copied'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(phone).then(done, function () { window.prompt('Copy this link:', phone); });
+      else window.prompt('Copy this link:', phone);
+    };
+  } else {
+    el('phone-card').hidden = true; el('warn').hidden = false;
+    el('warn').textContent = 'No phone link yet. Connect the laptop to Wi-Fi, then run Start-Website.bat (it opens this page with your real link).';
+  }
+})();
+</script></body></html>

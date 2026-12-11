@@ -1,0 +1,1 @@
+<span class="stars" role="img" aria-label="{{ $rating }} out of 5 stars">@for($i = 1; $i <= 5; $i++)<span class="{{ $i <= round($rating) ? 'on' : '' }}">&#9733;</span>@endfor</span>
