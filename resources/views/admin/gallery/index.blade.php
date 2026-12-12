@@ -19,7 +19,7 @@
 <div class="adm-row" style="align-items:flex-start;gap:1rem">
   <div style="width:9rem;flex:none">
   @if($g->type === 'video')
-    <div style="position:relative;height:6rem;border-radius:.5rem;overflow:hidden;background:#0E2038">@if($g->poster)<img src="{{ asset('storage/' . $g->poster) }}" alt="" style="height:6rem;width:100%;object-fit:cover;opacity:.8">@endif<span style="position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:600;font-size:.8rem">VIDEO</span></div>
+    <div style="position:relative;height:6rem;border-radius:.5rem;overflow:hidden;background:#142B4A">@if($g->poster)<img src="{{ asset('storage/' . $g->poster) }}" alt="" style="height:6rem;width:100%;object-fit:cover;opacity:.8">@endif<span style="position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:600;font-size:.8rem">VIDEO</span></div>
   @else<img src="{{ asset('storage/' . $g->path) }}" alt="{{ $g->alt }}" loading="lazy" style="height:6rem;width:100%;object-fit:cover;border-radius:.5rem">@endif
   </div>
   <form method="POST" action="{{ route('admin.gallery.update', $g) }}" class="adm-grid c3" style="flex:1;min-width:15rem;align-items:end">@csrf @method('PUT')

@@ -13,18 +13,18 @@
 .mn-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem}
 .mn-head h2{margin:0}.mn-head h2::after{display:none!important}
 .mn-rate{display:inline-block;margin:.4rem 0 0;padding:.25rem .9rem;border-radius:9999px;background:rgb(var(--gold-rgb)/.18);color:var(--ink);font-weight:600;font-size:.9rem}
-.mn-note{margin:.75rem 0;padding:.8rem 1.1rem;border-radius:.7rem;background:var(--green);color:#FFFFFF!important;font-weight:500;max-width:none!important}
+.mn-note{margin:.75rem 0;padding:.7rem 1rem;border-left:4px solid #C5A46D;background:#FFFFFF;color:#142B4A!important;font-weight:500;max-width:none!important}
 .mn-slot{margin-top:1.25rem}.mn-slot h3{margin:0 0 .5rem;font-size:1.15rem}.mn-slot h3 small{font-family:Poppins,sans-serif;font-weight:500;color:var(--ink);font-size:.8rem;margin-left:.4rem}
 .mn-grid{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
 .mn-opt{display:flex;align-items:center;gap:.65rem;border:1px solid var(--line);border-radius:.7rem;padding:.5rem .75rem;background:#fff;cursor:pointer;transition:border-color .2s,background-color .2s;min-width:0}
-.mn-opt:hover{border-color:var(--green)}.mn-opt.on{border-color:var(--green);background:var(--green);color:#FFFFFF}.mn-opt.on input{accent-color:#FFFFFF}
+.mn-opt:hover{border-color:#C5A46D}.mn-opt.on{border-color:#142B4A;background:#142B4A;color:#FFFFFF}.mn-opt.on input{accent-color:#C5A46D}
 .mn-opt input{accent-color:var(--green);flex:none;width:1.1rem;height:1.1rem}.mn-opt span{overflow-wrap:anywhere}
 .mn-opt img{width:2.6rem;height:2.6rem;object-fit:cover;border-radius:.5rem;flex:none}
 .mn-sel{margin:.6rem 0 0;font-size:.88rem;color:var(--ink);font-weight:600}
-.mn-toggle{border:1px solid var(--green);background:var(--green);color:#fff;border-radius:9999px;padding:.5rem 1.4rem;font:600 .9rem Poppins,sans-serif;cursor:pointer}.mn-toggle:hover{background:var(--green-deep)}
-.mn-types{display:flex;flex-wrap:wrap;gap:.6rem}.mn-type{border:1px solid var(--green);border-radius:9999px;padding:.5rem 1.2rem;cursor:pointer;font-weight:600;font-size:.9rem;color:var(--green);background:#fff}.mn-type.on{background:var(--green);color:#fff}
+.mn-toggle{border:1px solid #142B4A;background:#142B4A;color:#fff;border-radius:9999px;padding:.5rem 1.4rem;font:600 .9rem Poppins,sans-serif;cursor:pointer}.mn-toggle:hover{background:#C5A46D;border-color:#C5A46D;color:#142B4A}
+.mn-types{display:flex;flex-wrap:wrap;gap:.6rem}.mn-type{border:1px solid #142B4A;border-radius:9999px;padding:.5rem 1.2rem;cursor:pointer;font-weight:600;font-size:.9rem;color:#142B4A;background:#fff;transition:background-color .25s,color .25s}.mn-type:hover{background:#C5A46D;border-color:#C5A46D}.mn-type.on{background:#142B4A;color:#fff}
 .mn-chip{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:#fff;border-radius:9999px;padding:.2rem .75rem;font-size:.85rem}.mn-chip button{border:0;background:none;color:var(--err);cursor:pointer;font-size:1.1rem;line-height:1}
-.mn-in{width:100%;box-sizing:border-box;background:#fff;color:var(--fg);border:1px solid #DCE2EA;border-radius:.6rem;padding:.6rem .8rem;font:inherit}.mn-in:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.mn-in{width:100%;box-sizing:border-box;background:#fff;color:var(--fg);border:1px solid rgba(20,43,74,.3);border-radius:.6rem;padding:.6rem .8rem;font:inherit}.mn-in:focus{outline:2px solid var(--gold);border-color:var(--gold)}
 .mn-form label.f{display:block;font-size:.85rem;color:var(--head);font-weight:500}
 .mn-fields{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}.mn-fields .full{grid-column:1/-1}
 .mn-err{border:1px solid #F3B6B0;background:#FDECEA;color:var(--err);border-radius:.7rem;padding:.7rem 1rem;font-size:.9rem}.mn-err ul{margin:0;padding-left:1.2rem}
@@ -37,7 +37,7 @@
   @if($hero)<img src="{{ asset('storage/'.$hero) }}" alt="" class="absolute inset-0 -z-10 h-full w-full object-cover" style="opacity:.35">@endif
   <div class="max-w-4xl mx-auto px-4 text-center">
     <h1 class="serif">Our Catering Menu</h1>
-    <p class="lead" style="color:#D5DDEA">Open the Full Menu (Single Dish Menu) or build your own Multiple Dish Menu. We review your selection and send a per-head quotation.</p>
+    <p class="lead" style="color:rgba(255,255,255,.88)">Open the Full Menu (Single Dish Menu) or build your own Multiple Dish Menu. We review your selection and send a per-head quotation.</p>
     <div class="hero-actions">
       <a href="#single-menu" @click="openSingle = true" class="btn-primary">Full Menu</a>
       <a href="#multiple-menu" class="btn-outline">Multiple Dish Menu</a>

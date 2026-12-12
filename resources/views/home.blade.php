@@ -1,7 +1,7 @@
 @extends('layouts.public')
 @section('content')
 @php $heroImg = \App\Models\Setting::get('home_hero_image') ?: \App\Models\Setting::get('menu_hero_image'); @endphp
-<section class="hero" style="background-color:#0E2038;@if($heroImg)background-image:linear-gradient(rgba(14,32,56,.72),rgba(14,32,56,.84)),url('{{ asset('storage/'.$heroImg) }}');background-size:cover;background-position:center;@endif">
+<section class="hero" style="background-color:#142B4A;@if($heroImg)background-image:linear-gradient(rgba(14,32,56,.72),rgba(14,32,56,.84)),url('{{ asset('storage/'.$heroImg) }}');background-size:cover;background-position:center;@endif">
   <div class="max-w-4xl mx-auto px-4 text-center">
     <span class="eyebrow">Ali Brother Foods</span>
     <h1>Making Every Occasion Extraordinary</h1>

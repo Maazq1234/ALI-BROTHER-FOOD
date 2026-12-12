@@ -5,8 +5,8 @@
 <h1 class="serif">Track your booking</h1>
 <p class="lead">Enter the reference we gave you and the phone number you used for the booking.</p>
 <form method="GET" action="{{ route('booking.track') }}" class="space-y-3">
-  <label class="block text-sm">Booking reference<input name="ref" value="{{ request('ref') }}" required placeholder="e.g. ABF-1024" style="width:100%;box-sizing:border-box;border:1px solid #DCE2EA;border-radius:.6rem;padding:.6rem .8rem;background:#fff"></label>
-  <label class="block text-sm">Phone number<input name="phone" value="{{ request('phone') }}" required style="width:100%;box-sizing:border-box;border:1px solid #DCE2EA;border-radius:.6rem;padding:.6rem .8rem;background:#fff"></label>
+  <label class="block text-sm">Booking reference<input name="ref" value="{{ request('ref') }}" required placeholder="e.g. ABF-1024" style="width:100%;box-sizing:border-box;border:1px solid rgba(20,43,74,.3);border-radius:.6rem;padding:.6rem .8rem;background:#fff"></label>
+  <label class="block text-sm">Phone number<input name="phone" value="{{ request('phone') }}" required style="width:100%;box-sizing:border-box;border:1px solid rgba(20,43,74,.3);border-radius:.6rem;padding:.6rem .8rem;background:#fff"></label>
   <div class="form-actions" style="justify-content:flex-start"><button class="btn-primary">Check status</button></div>
 </form>
 @if($searched && !$b)<p style="color:var(--err)">We could not find a booking with that reference and phone number. Please check both and try again.</p>@endif

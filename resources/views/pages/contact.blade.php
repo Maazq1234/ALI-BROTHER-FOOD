@@ -19,8 +19,8 @@
 .contact-card:hover{transform:translateY(-4px);border-color:var(--gold,#142B4A);box-shadow:0 14px 30px rgba(0,0,0,.4)}
 .contact-role{font-family:Poppins,Inter,sans-serif;font-weight:500;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold,#142B4A);margin:0 0 .9rem}
 .contact-name{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:1.65rem;line-height:1.2;color:#FFFFFF;margin:0}
-.contact-desc{margin:.75rem auto 0;font-size:.95rem;color:var(--muted,#C9D3E3)}
-.contact-line{margin:1.1rem 0 0;display:flex;flex-direction:column;align-items:center;gap:.2rem;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#C9D3E3)}
+.contact-desc{margin:.75rem auto 0;font-size:.95rem;color:var(--muted,rgba(255,255,255,.85))}
+.contact-line{margin:1.1rem 0 0;display:flex;flex-direction:column;align-items:center;gap:.2rem;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,rgba(255,255,255,.85))}
 .contact-link{font-family:Inter,system-ui,sans-serif;font-size:1.15rem;font-weight:600;letter-spacing:.02em;text-transform:none;color:#FFFFFF;text-decoration:none;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
 .contact-link:hover{color:var(--gold,#142B4A);border-color:var(--gold,#142B4A)}
 .contact-actions{margin-top:auto;padding-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem}

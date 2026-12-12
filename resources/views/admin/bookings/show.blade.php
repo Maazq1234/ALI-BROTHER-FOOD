@@ -16,7 +16,7 @@
 <div class="adm-card" style="padding:.8rem 1.2rem"><div style="display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;align-items:center">
   @foreach($steps as $i => $st)
     @php $done = $at !== false && $i <= $at && !in_array($booking->status, ['cancelled', 'rejected'], true); @endphp
-    <span style="display:flex;align-items:center;gap:.4rem;font-weight:{{ $done ? 600 : 400 }};color:{{ $done ? 'var(--navy)' : 'var(--muted)' }}"><span style="display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:9999px;font-size:.75rem;background:{{ $done ? 'var(--navy)' : '#E8EDF4' }};color:{{ $done ? '#fff' : 'var(--navy)' }}">{{ $i + 1 }}</span>{{ \App\Models\Booking::label($st) }}</span>
+    <span style="display:flex;align-items:center;gap:.4rem;font-weight:{{ $done ? 600 : 400 }};color:{{ $done ? 'var(--navy)' : 'var(--muted)' }}"><span style="display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:9999px;font-size:.75rem;background:{{ $done ? 'var(--gold)' : '#fff' }};color:var(--navy);border:1px solid {{ $done ? 'var(--gold)' : 'var(--navy)' }}">{{ $i + 1 }}</span>{{ \App\Models\Booking::label($st) }}</span>
   @endforeach
   @if(in_array($booking->status, ['cancelled', 'rejected'], true))<span class="badge s-cancelled">{{ $booking->statusLabel() }}</span>@endif
 </div></div>
@@ -72,7 +72,7 @@
   <div><label class="f">Discount (PKR)</label><input type="number" step="0.01" min="0" name="discount" x-model="discount" placeholder="0"></div>
   <div><label class="f">Advance payment (PKR)</label><input type="number" step="0.01" min="0" name="advance" x-model="advance" placeholder="0"></div>
 </div>
-<div class="adm-card" style="background:#F6F8FB;margin:1rem 0 0;border-top-color:var(--navy)"><dl class="adm-kv" style="grid-template-columns:12rem 1fr">
+<div class="adm-card" style="margin:1rem 0 0;border-top-color:var(--navy)"><dl class="adm-kv" style="grid-template-columns:12rem 1fr">
   <dt>Subtotal (rate x guests)</dt><dd x-text="fmt(subtotal())"></dd><dt>Additional charges</dt><dd x-text="fmt(chargesTotal())"></dd><dt>Discount</dt><dd x-text="'- ' + fmt(num(discount))"></dd>
   <dt><b>Total quotation</b></dt><dd><b x-text="fmt(total())"></b></dd><dt>Advance payment</dt><dd x-text="fmt(num(advance))"></dd><dt><b>Remaining balance</b></dt><dd><b x-text="fmt(balance())"></b></dd></dl>
   <p class="err" x-show="total() < 0 || balance() < 0">The discount or advance is too large.</p></div>

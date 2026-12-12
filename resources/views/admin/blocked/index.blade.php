@@ -12,7 +12,7 @@
     @while($day->lte($end))
       @php $key = $day->toDateString(); $list = $events->get($key, collect()); @endphp
       <div class="d {{ $day->month !== $month->month ? 'out' : '' }} {{ $day->isToday() ? 'today' : '' }} {{ $blocked->has($key) ? 'blk' : '' }}"><b>{{ $day->day }}</b>
-        @if($blocked->has($key))<span class="ev" style="background:var(--danger);color:#fff" title="{{ $blocked[$key]->reason }}">Blocked</span>@endif
+        @if($blocked->has($key))<span class="ev" style="background:var(--navy);color:#fff" title="{{ $blocked[$key]->reason }}">Blocked</span>@endif
         @foreach($list as $e)<a class="ev s-{{ $e->status }} {{ in_array($e->status, ['confirmed', 'in_preparation', 'completed'], true) ? '' : 'o' }}" href="{{ route('admin.bookings.show', $e) }}" title="{{ $e->reference }} · {{ $e->name }} · {{ $e->event_type }} · {{ $e->guests }} guests · {{ $e->statusLabel() }}">{{ $e->event_time ? substr($e->event_time, 0, 5) . ' ' : '' }}{{ $e->name }}</a>@endforeach
       </div>
       @php $day->addDay(); @endphp

@@ -60,7 +60,7 @@
   @foreach($groups as $title => $links)
     @if($links)<div class="adm-group"><span>{{ $title }}</span>
       @foreach($links as [$label, $url, $pattern, $icon, $show, $badge])
-        <a href="{{ $url }}" class="{{ request()->routeIs($pattern) ? 'on' : '' }}">{!! $svg($ic[$icon]) !!}<span style="flex:1">{{ $label }}</span>@if($badge)<span class="badge warn" style="background:#fff;color:var(--navy)">{{ $badge }}</span>@endif</a>
+        <a href="{{ $url }}" class="{{ request()->routeIs($pattern) ? 'on' : '' }}">{!! $svg($ic[$icon]) !!}<span style="flex:1">{{ $label }}</span>@if($badge)<span class="badge warn" style="background:var(--gold);color:var(--navy)">{{ $badge }}</span>@endif</a>
       @endforeach
     </div>@endif
   @endforeach
