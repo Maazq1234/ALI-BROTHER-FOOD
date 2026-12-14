@@ -22,7 +22,7 @@
   <link rel="canonical" href="{{ url()->current() }}">
   <meta property="og:title" content="@yield('title', $name)"><meta property="og:type" content="website">
   <meta property="og:description" content="@yield('desc', 'Catering and food for weddings, events and families.')">
-  <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'FoodEstablishment', 'name' => $name,
+  <script type="application/ld+json">{!! json_encode(['@'.'context' => 'https://schema.org', '@type' => 'FoodEstablishment', 'name' => $name,
     'url' => url('/'), 'telephone' => '+92' . ltrim(preg_replace('/\D+/', '', (string) config('abf.contact_person.phone', '')), '0'), 'address' => $s['address'] ?? null], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
